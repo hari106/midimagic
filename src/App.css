@@ -1,0 +1,71 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topbar { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+.logo {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #ff5ca8); font-size: 20px;
+}
+.tagline { margin: 0; color: var(--muted); }
+
+.controls {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px;
+  padding: 16px 18px; background: var(--panel); border: 1px solid #26263a; border-radius: 12px;
+}
+.controls label, .controls .control { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.controls label > span, .controls .control > span { color: var(--muted); }
+.controls select {
+  background: var(--panel-2); border: 1px solid #34344a; border-radius: 8px; padding: 7px 10px; min-width: 160px;
+}
+.controls input[type='range'] { accent-color: var(--accent); width: 140px; }
+
+.stepper { display: flex; align-items: center; background: var(--panel-2); border: 1px solid #34344a; border-radius: 8px; }
+.stepper button { background: none; border: 0; width: 32px; height: 34px; cursor: pointer; font-size: 18px; }
+.stepper button:hover { color: var(--accent-soft); }
+.stepper output { min-width: 36px; text-align: center; font-weight: 600; }
+
+.controls .toggle { flex-direction: row; align-items: center; height: 36px; }
+.controls .toggle input { accent-color: var(--accent); }
+.controls .toggle span { color: var(--text); }
+
+.pill {
+  height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  background: var(--panel-2); border: 1px solid #34344a;
+}
+.pill.on { background: var(--accent); border-color: var(--accent); }
+
+.midi-status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); height: 36px; }
+.midi-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #55556a; }
+.midi-status.ready .dot { background: var(--ok); }
+.midi-status.denied .dot, .midi-status.unsupported .dot { background: var(--warn); }
+
+.now-playing { min-height: 32px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 4px 10px; border-radius: 999px; background: var(--accent); font-weight: 600; font-size: 14px; }
+.hint, .loading { color: var(--muted); font-size: 14px; }
+.loading { margin-left: auto; }
+
+.stage { display: flex; flex-direction: column; gap: 14px; }
+.help { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 0; }
+
+.overlay {
+  position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: rgba(10, 10, 16, 0.72); backdrop-filter: blur(6px); z-index: 10;
+}
+.overlay p { margin: 0; color: var(--muted); }
+.start {
+  padding: 16px 34px; font-size: 18px; font-weight: 600; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), #ff5ca8); box-shadow: 0 10px 30px rgba(124, 92, 255, 0.45);
+}
+.start:disabled { opacity: 0.7; cursor: progress; }
+
+@media (max-width: 700px) {
+  .midi-status { margin-left: 0; }
+}
