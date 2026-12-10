@@ -18,6 +18,8 @@ export interface Track {
   volume: number; // dB
   muted: boolean;
   solo: boolean;
+  /** Set on the read-only tracks that preview a suggestion. */
+  preview?: boolean;
 }
 
 /** Grid size in beats. 0 means quantize off. */

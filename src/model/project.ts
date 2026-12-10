@@ -12,7 +12,13 @@ export type Action =
   | { type: 'clearTrack'; trackId: string }
   | { type: 'quantizeTrack'; trackId: string; grid: Exclude<Grid, 0> }
   | { type: 'set'; patch: Partial<Pick<Project, 'bpm' | 'lengthBars' | 'quantize' | 'loop' | 'metronome'>> }
-  | { type: 'load'; project: Project };
+  | { type: 'load'; project: Project }
+  | {
+      type: 'acceptSuggestion';
+      sourceTrackId: string;
+      melody: Note[];
+      newTracks: { name: string; instrument: InstrumentId; notes: Note[] }[];
+    };
 
 export function newTrack(index: number, instrument: InstrumentId = 'piano'): Track {
   return {
@@ -114,6 +120,15 @@ export function reducer(p: Project, a: Action): Project {
       return { ...p, ...a.patch };
     case 'load':
       return a.project;
+    case 'acceptSuggestion': {
+      let next = mapTrack(p, a.sourceTrackId, (t) => ({ ...t, notes: [...t.notes, ...a.melody] }));
+      for (const nt of a.newTracks) {
+        if (!nt.notes.length) continue;
+        const t = { ...newTrack(next.tracks.length, nt.instrument), name: nt.name, notes: nt.notes };
+        next = { ...next, tracks: [...next.tracks, t] };
+      }
+      return fitLength(next);
+    }
   }
 }
 

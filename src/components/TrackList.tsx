@@ -66,6 +66,23 @@ export function TrackList({ project, restBeat, dispatch, onSeek }: Props) {
 
       {project.tracks.map((t) => {
         const selected = t.id === project.selectedTrackId;
+        if (t.preview) {
+          return (
+            <div key={t.id} className="track-row preview" style={{ ['--track-color' as string]: t.color }}>
+              <div className="track-head">
+                <div className="track-title">
+                  <span className="swatch" />
+                  <span className="track-name static">{t.name}</span>
+                </div>
+                <span className="muted small">Suggestion preview · {INSTRUMENTS.find((i) => i.id === t.instrument)?.label}</span>
+              </div>
+              <div className="lane" style={gridStyle}>
+                <MiniNotes track={t} totalBeats={totalBeats} />
+                <Playhead toLeft={(b) => `${(Math.min(b, totalBeats) / totalBeats) * 100}%`} restBeat={restBeat} />
+              </div>
+            </div>
+          );
+        }
         return (
           <div
             key={t.id}

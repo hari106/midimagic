@@ -41,3 +41,6 @@
   content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 6px; cursor: ew-resize;
 }
 .roll-note.selected { border: 2px solid #fff; z-index: 2; }
+.roll-note.ghost {
+  background: transparent; border: 1.5px dashed var(--track-color); box-shadow: none; pointer-events: none; opacity: 0.9;
+}

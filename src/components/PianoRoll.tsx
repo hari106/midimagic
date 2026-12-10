@@ -12,6 +12,8 @@ interface Props {
   track: Track;
   restBeat: number;
   dispatch: (a: Action) => void;
+  /** Read-only notes drawn as outlines, e.g. a suggested continuation. */
+  ghostNotes?: Note[];
 }
 
 const ROW = 14;
@@ -25,7 +27,9 @@ interface Drag {
   lastPitch: number;
 }
 
-export function PianoRoll({ project, track, restBeat, dispatch }: Props) {
+const NO_NOTES: Note[] = [];
+
+export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_NOTES }: Props) {
   const [zoom, setZoom] = useState(56); // px per beat
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const drag = useRef<Drag | null>(null);
@@ -40,12 +44,12 @@ export function PianoRoll({ project, track, restBeat, dispatch }: Props) {
   const [low, high] = useMemo(() => {
     let lo = 48;
     let hi = 83;
-    for (const n of track.notes) {
+    for (const n of [...track.notes, ...ghostNotes]) {
       lo = Math.min(lo, n.midi);
       hi = Math.max(hi, n.midi);
     }
     return [Math.floor(lo / 12) * 12, Math.ceil((hi + 1) / 12) * 12 - 1];
-  }, [track.notes]);
+  }, [track.notes, ghostNotes]);
   const rows = high - low + 1;
 
   // Scroll so the notes (or middle C) are in view when switching tracks.
@@ -231,6 +235,14 @@ export function PianoRoll({ project, track, restBeat, dispatch }: Props) {
               <div key={m} className={`roll-row${isBlackKey(m) ? ' black' : ' c'}`} style={{ top: i * ROW, height: ROW }} />
             ) : null,
           )}
+          {ghostNotes.map((n) => (
+            <div
+              key={n.id}
+              className="roll-note ghost"
+              style={{ left: n.start * zoom, width: Math.max(4, n.duration * zoom - 1), top: (high - n.midi) * ROW + 1, height: ROW - 2 }}
+              title={`Suggested ${midiToName(n.midi)}`}
+            />
+          ))}
           {track.notes.map((n) => (
             <div
               key={n.id}

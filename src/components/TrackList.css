@@ -68,3 +68,8 @@
   .track-row { grid-template-columns: 1fr; }
   .track-head { border-right: 0; }
 }
+
+.track-row.preview { background: repeating-linear-gradient(135deg, rgba(124, 92, 255, 0.06) 0 10px, transparent 10px 20px); }
+.track-row.preview .track-head { border-left-color: var(--track-color); border-left-style: dashed; }
+.track-row.preview .mini-note { opacity: 0.8; }
+.track-name.static { border: 0; padding: 3px 0; }
