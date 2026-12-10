@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { engine } from './audio/engine';
 import { INSTRUMENTS } from './audio/instruments';
 import { Transport } from './audio/transport';
+import { ChordDisplay } from './components/ChordDisplay';
 import { Keyboard } from './components/Keyboard';
 import { PianoRoll } from './components/PianoRoll';
 import { SuggestPanel, type SuggestSettings } from './components/SuggestPanel';
@@ -199,7 +200,7 @@ export default function App() {
     Transport.stop();
     Transport.onAutoStop = null;
     pending.current.clear();
-    if (projectRef.current.metronome) {
+    if (projectRef.current.countIn) {
       setCountingIn(true);
       await Transport.countIn(1);
       setCountingIn(false);
@@ -390,10 +391,7 @@ export default function App() {
             Sustain
           </button>
 
-          <div className="now-playing" aria-live="polite">
-            {sorted.map((n) => <span key={n} className="chip" style={{ background: selectedTrack.color }}>{midiToName(n)}</span>)}
-            {loading > 0 && <span className="muted">Loading sounds…</span>}
-          </div>
+          {loading > 0 && <span className="muted">Loading sounds…</span>}
 
           <div className={`midi-status ${midi.status}`} title={midi.devices.join(', ')}>
             <span className="dot" />
@@ -405,6 +403,14 @@ export default function App() {
           </div>
         </div>
 
+        <div className="keyboard-row">
+          <ChordDisplay notes={sorted} color={selectedTrack.color} />
+          <p className="help">
+            Keys <kbd>A</kbd>–<kbd>'</kbd> play white notes, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd>{' '}
+            play black notes. <kbd>Z</kbd>/<kbd>X</kbd> change octave, hold <kbd>Space</kbd> to sustain, <kbd>Enter</kbd> plays or stops. A connected
+            MIDI keyboard works too.
+          </p>
+        </div>
         <Keyboard
           startMidi={start}
           endMidi={end}
@@ -414,11 +420,6 @@ export default function App() {
           onNoteOn={noteOn}
           onNoteOff={noteOff}
         />
-        <p className="help">
-          Keys <kbd>A</kbd>–<kbd>'</kbd> play white notes, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> play
-          black notes. <kbd>Z</kbd>/<kbd>X</kbd> change octave, hold <kbd>Space</kbd> to sustain, <kbd>Enter</kbd> plays or stops. A connected MIDI
-          keyboard works too.
-        </p>
       </section>
 
       {!audioReady && (

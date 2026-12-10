@@ -1,0 +1,19 @@
+.chord-display {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 8px 6px 16px; min-width: 330px; border-radius: 12px;
+  background: var(--panel); border: 1px solid #26263a; transition: border-color 120ms, box-shadow 120ms;
+}
+.chord-display.has-chord { border-color: var(--chord-color); box-shadow: 0 0 0 1px var(--chord-color) inset, 0 8px 24px rgba(0, 0, 0, 0.3); }
+.chord-text { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
+.chord-name { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; color: var(--chord-color); line-height: 1; }
+.chord-desc { font-size: 13px; color: var(--text); }
+.chord-notes { font-size: 12px; color: var(--muted); }
+
+.staff { flex: none; background: #f6f5fb; border-radius: 8px; }
+.staff-line { stroke: #2a2a38; stroke-width: 1; }
+.brace { stroke: #2a2a38; stroke-width: 1.5; fill: none; }
+.clef { fill: #2a2a38; font-family: 'Noto Music', 'Bravura', 'Segoe UI Symbol', 'Apple Symbols', serif; }
+.clef.treble { font-size: 36px; }
+.clef.bass { font-size: 30px; }
+.notehead { fill: #1b1b28; }
+.accidental { fill: #1b1b28; font-size: 15px; font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Music', serif; }

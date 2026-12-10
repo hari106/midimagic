@@ -30,11 +30,13 @@ Then open the printed URL and click **Click to start** (browsers need a click be
 
 ## Making a song
 
-1. Pick the selected track's instrument, then press **●** to record. You get one bar of count-in clicks first (turn **Click** off to skip it).
+1. Pick the selected track's instrument, then press **●** to record. You get one bar of count-in clicks first. **Metronome** and **Count-in** each have their own on/off switch.
 2. Play with your keyboard. With **Loop** on, recording keeps cycling so you can overdub.
 3. Press **■**, then **+ Add track** to layer another part in sync.
-4. Fix things in the piano roll: click to add a note, drag to move it, drag its right edge to resize, double-click or press Delete to remove it.
+4. Fix things in the piano roll: click to add a note, click a selected note again (or press Delete) to remove it, drag to move it, drag its right edge to resize.
 5. **Export .mid** downloads every track as a standard MIDI file. Your song is also saved in the browser automatically.
+
+Hold three or more notes and MIDIMagic names the chord (for example `Cmaj7/E`, "C major 7th, 1st inversion") and writes it on a grand staff.
 
 A USB or Bluetooth MIDI keyboard works too in browsers with Web MIDI (Chrome, Edge, Firefox).
 

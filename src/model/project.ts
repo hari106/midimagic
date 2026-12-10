@@ -11,7 +11,7 @@ export type Action =
   | { type: 'removeNotes'; trackId: string; noteIds: string[] }
   | { type: 'clearTrack'; trackId: string }
   | { type: 'quantizeTrack'; trackId: string; grid: Exclude<Grid, 0> }
-  | { type: 'set'; patch: Partial<Pick<Project, 'bpm' | 'lengthBars' | 'quantize' | 'loop' | 'metronome'>> }
+  | { type: 'set'; patch: Partial<Pick<Project, 'bpm' | 'lengthBars' | 'quantize' | 'loop' | 'metronome' | 'countIn'>> }
   | { type: 'load'; project: Project }
   | {
       type: 'acceptSuggestion';
@@ -44,6 +44,7 @@ export function emptyProject(): Project {
     quantize: 0.25,
     loop: true,
     metronome: true,
+    countIn: true,
   };
 }
 

@@ -114,3 +114,18 @@
 .keyboard-panel .now-playing { flex: 1; min-height: 0; }
 .target { font-size: 14px; }
 .midi-status { margin-left: 0; }
+
+.pill.switch { display: inline-flex; align-items: center; gap: 8px; }
+.pill.switch .knob {
+  width: 26px; height: 14px; border-radius: 999px; background: #3a3a52; position: relative; transition: background 120ms;
+}
+.pill.switch .knob::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #cfcfe0;
+  transition: transform 120ms;
+}
+.pill.switch.on .knob { background: rgba(255, 255, 255, 0.35); }
+.pill.switch.on .knob::after { transform: translateX(12px); background: #fff; }
+
+.keyboard-row { display: flex; align-items: center; gap: 20px; }
+.keyboard-row .help { flex: 1; }
+@media (max-width: 760px) { .keyboard-row { flex-direction: column; align-items: stretch; } }

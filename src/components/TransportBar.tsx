@@ -11,7 +11,7 @@ interface Props {
   onStop: () => void;
   onRecord: () => void;
   onRewind: () => void;
-  onSet: (patch: Partial<Pick<Project, 'bpm' | 'lengthBars' | 'quantize' | 'loop' | 'metronome'>>) => void;
+  onSet: (patch: Partial<Pick<Project, 'bpm' | 'lengthBars' | 'quantize' | 'loop' | 'metronome' | 'countIn'>>) => void;
   onExport: () => void;
   onNew: () => void;
 }
@@ -86,11 +86,24 @@ export function TransportBar(p: Props) {
           Loop
         </button>
         <button
-          className={`pill${project.metronome ? ' on' : ''}`}
+          className={`pill switch${project.metronome ? ' on' : ''}`}
+          role="switch"
+          aria-checked={project.metronome}
           onClick={() => p.onSet({ metronome: !project.metronome })}
-          title="Metronome and count-in"
+          title="Metronome click while playing and recording"
         >
-          Click
+          <span className="knob" aria-hidden />
+          Metronome {project.metronome ? 'on' : 'off'}
+        </button>
+        <button
+          className={`pill switch${project.countIn ? ' on' : ''}`}
+          role="switch"
+          aria-checked={project.countIn}
+          onClick={() => p.onSet({ countIn: !project.countIn })}
+          title="One bar of clicks before recording starts"
+        >
+          <span className="knob" aria-hidden />
+          Count-in {project.countIn ? 'on' : 'off'}
         </button>
         <button className="pill" onClick={p.onExport} title="Download all tracks as a .mid file">Export .mid</button>
         <button className="pill ghost" onClick={p.onNew} title="Start a new song">New</button>

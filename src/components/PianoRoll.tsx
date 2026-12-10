@@ -25,6 +25,9 @@ interface Drag {
   y: number;
   originals: Map<string, Note>;
   lastPitch: number;
+  /** Set when pressing an already-selected note: deletes it if released without moving. */
+  deleteOnClick?: string;
+  moved?: boolean;
 }
 
 const NO_NOTES: Note[] = [];
@@ -99,6 +102,8 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
       if (!d) return;
       const dBeats = snap((e.clientX - d.x) / zoom, grid);
       const dPitch = -Math.round((e.clientY - d.y) / ROW);
+      if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+      d.moved = true;
       for (const [id, o] of d.originals) {
         if (d.mode === 'move') {
           const start = Math.max(0, o.start + dBeats);
@@ -115,7 +120,14 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
         }
       }
     };
-    const onUp = () => (drag.current = null);
+    const onUp = () => {
+      const d = drag.current;
+      drag.current = null;
+      if (d?.deleteOnClick && !d.moved) {
+        dispatch({ type: 'removeNotes', trackId: track.id, noteIds: [d.deleteOnClick] });
+        setSelected(new Set());
+      }
+    };
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     return () => {
@@ -147,6 +159,7 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
     e.stopPropagation();
     const rect = e.currentTarget.getBoundingClientRect();
     const resize = rect.right - e.clientX <= EDGE;
+    const clickedAgain = !e.shiftKey && !resize && selected.size === 1 && selected.has(note.id);
     let sel = selected;
     if (e.shiftKey) {
       sel = new Set(selected);
@@ -158,8 +171,15 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
     setSelected(sel);
     const ids = sel.has(note.id) ? sel : new Set([note.id]);
     const originals = new Map(track.notes.filter((n) => ids.has(n.id)).map((n) => [n.id, n]));
-    drag.current = { mode: resize ? 'resize' : 'move', x: e.clientX, y: e.clientY, originals, lastPitch: note.midi };
-    if (!resize) engine.preview(track.id, note.midi, note.velocity);
+    drag.current = {
+      mode: resize ? 'resize' : 'move',
+      x: e.clientX,
+      y: e.clientY,
+      originals,
+      lastPitch: note.midi,
+      deleteOnClick: clickedAgain ? note.id : undefined,
+    };
+    if (!resize && !clickedAgain) engine.preview(track.id, note.midi, note.velocity);
     lastLength.current = note.duration;
   };
 
@@ -179,7 +199,7 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
           </span>
         </div>
         <div className="roll-actions">
-          <span className="muted hint-text">Click to add, drag to move, drag the right edge to resize, Delete to remove.</span>
+          <span className="muted hint-text">Click to add, click a selected note again to delete, drag to move, drag the right edge to resize.</span>
           <button
             className="pill small"
             disabled={!project.quantize || !track.notes.length}
@@ -256,10 +276,6 @@ export function PianoRoll({ project, track, restBeat, dispatch, ghostNotes = NO_
               }}
               title={`${midiToName(n.midi)}`}
               onPointerDown={(e) => onNoteDown(e, n)}
-              onDoubleClick={(e) => {
-                e.stopPropagation();
-                dispatch({ type: 'removeNotes', trackId: track.id, noteIds: [n.id] });
-              }}
             />
           ))}
           <Playhead toLeft={(b) => `${Math.min(b, totalBeats) * zoom}px`} restBeat={restBeat} />

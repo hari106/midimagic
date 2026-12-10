@@ -34,6 +34,8 @@ export interface Project {
   quantize: Grid;
   loop: boolean;
   metronome: boolean;
+  /** One bar of clicks before recording starts. */
+  countIn: boolean;
 }
 
 export const TRACK_COLORS = ['#7c5cff', '#ff5ca8', '#3ddc97', '#ffb547', '#4cc9f0', '#f72585', '#b5e48c', '#ff8c42'];
