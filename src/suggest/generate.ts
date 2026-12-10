@@ -384,15 +384,19 @@ function swing(notes: Note[], amount: number): Note[] {
 
 // ---- Entry point -------------------------------------------------------------
 
+/** How many whole bars a tune occupies (a slightly held last note doesn't count). */
+export function tuneBars(source: Note[], bpb: number): number {
+  const end = source.reduce((e, n) => Math.max(e, n.start + n.duration), 0);
+  return Math.ceil(Math.max(0, end - 0.25) / bpb);
+}
+
 export function suggest(opts: SuggestOptions): Suggestion {
   const style = styleById(opts.style);
   const rng = mulberry32(opts.seed);
   const bpb = opts.beatsPerBar;
   const { key, confidence } = detectKey(opts.source);
 
-  const sourceEnd = opts.source.reduce((e, n) => Math.max(e, n.start + n.duration), 0);
-  // Allow a little overhang (a held last note) without skipping a whole bar.
-  const sourceBars = Math.ceil(Math.max(0, sourceEnd - 0.25) / bpb);
+  const sourceBars = tuneBars(opts.source, bpb);
   const startBeat = sourceBars * bpb;
   const bars = Math.max(1, opts.bars);
 

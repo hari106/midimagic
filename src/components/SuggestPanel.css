@@ -49,3 +49,6 @@
 @media (max-width: 900px) {
   .styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.fill-info { font-size: 13px; color: var(--muted); }
+.fill-info.full { color: #ffd28a; }
+.pill.primary:disabled { opacity: 0.45; cursor: not-allowed; }

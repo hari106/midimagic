@@ -6,7 +6,6 @@ import './SuggestPanel.css';
 
 export interface SuggestSettings {
   style: StyleId;
-  bars: number;
   melody: boolean;
   chords: boolean;
   bass: boolean;
@@ -15,6 +14,9 @@ export interface SuggestSettings {
 
 interface Props {
   track: Track;
+  /** Bars the tune already uses, and bars in the song. */
+  tuneBars: number;
+  songBars: number;
   settings: SuggestSettings;
   suggestion: Suggestion | null;
   onChange: (patch: Partial<SuggestSettings>) => void;
@@ -24,11 +26,11 @@ interface Props {
   onDiscard: () => void;
 }
 
-const BAR_CHOICES = [2, 4, 8];
-
-export function SuggestPanel({ track, settings, suggestion, onChange, onSuggest, onPreview, onAccept, onDiscard }: Props) {
+export function SuggestPanel({ track, tuneBars, songBars, settings, suggestion, onChange, onSuggest, onPreview, onAccept, onDiscard }: Props) {
   const empty = track.notes.length === 0;
   const nothingOn = !settings.melody && !settings.chords && !settings.bass;
+  const remaining = songBars - tuneBars;
+  const full = remaining <= 0;
   return (
     <section className="suggest" aria-label="Complete my tune">
       <div className="suggest-head">
@@ -68,13 +70,10 @@ export function SuggestPanel({ track, settings, suggestion, onChange, onSuggest,
       </div>
 
       <div className="suggest-options">
-        <div className="seg" role="radiogroup" aria-label="Bars to add">
-          <span className="muted">Add</span>
-          {BAR_CHOICES.map((b) => (
-            <button key={b} role="radio" aria-checked={settings.bars === b} className={settings.bars === b ? 'on' : ''} onClick={() => onChange({ bars: b })}>
-              {b} bars
-            </button>
-          ))}
+        <div className={`fill-info${full ? ' full' : ''}`}>
+          {full
+            ? `No bars left: your tune already fills all ${songBars} bars. Raise Bars in the transport to make room.`
+            : `Fills ${remaining === 1 ? `bar ${tuneBars + 1}` : `bars ${tuneBars + 1}–${songBars}`} (${remaining} bar${remaining === 1 ? '' : 's'} left of ${songBars}).`}
         </div>
         <div className="parts">
           {(['melody', 'chords', 'bass'] as const).map((part) => (
@@ -110,7 +109,7 @@ export function SuggestPanel({ track, settings, suggestion, onChange, onSuggest,
         {suggestion ? (
           <>
             <button className="pill primary" onClick={onPreview}>▶ Hear it</button>
-            <button className="pill" onClick={onSuggest} title="Try another idea in the same style">↻ Another idea</button>
+            <button className="pill" onClick={onSuggest} disabled={full} title="Try another idea in the same style">↻ Another idea</button>
             <button className="pill accept" onClick={onAccept}>✓ Keep it</button>
             <button className="pill ghost" onClick={onDiscard}>Discard</button>
             <span className="muted small">
@@ -118,7 +117,7 @@ export function SuggestPanel({ track, settings, suggestion, onChange, onSuggest,
             </span>
           </>
         ) : (
-          <button className="pill primary" onClick={onSuggest} disabled={nothingOn}>
+          <button className="pill primary" onClick={onSuggest} disabled={nothingOn || full}>
             {empty ? '✨ Inspire me' : '✨ Suggest an ending'}
           </button>
         )}

@@ -14,7 +14,7 @@ import { downloadMidi } from './lib/midiExport';
 import { midiToName } from './lib/notes';
 import { emptyProject, loadProject, quantizeNotes, reducer, saveProject, songEndBeats } from './model/project';
 import { uid, type Note, type Project, type Track } from './model/types';
-import { suggest, type Suggestion } from './suggest/generate';
+import { suggest, tuneBars, type Suggestion } from './suggest/generate';
 import { styleById } from './suggest/styles';
 import './App.css';
 
@@ -43,7 +43,6 @@ export default function App() {
   // ---- Suggestions ("Complete my tune") -----------------------------------
   const [settings, setSettings] = useState<SuggestSettings>({
     style: 'pop',
-    bars: 4,
     melody: true,
     chords: true,
     bass: true,
@@ -235,14 +234,20 @@ export default function App() {
   };
 
   // ---- Suggestion actions ----------------------------------------------------
-  const runSuggest = (patch: Partial<SuggestSettings> = {}, sourceTrackId = selectedTrack.id) => {
+  // The suggestion fills the bars after the tune, up to the song length.
+  const runSuggest = (patch: Partial<SuggestSettings> = {}, sourceTrackId = selectedTrack.id, songBars = project.lengthBars) => {
     const s = { ...settings, ...patch };
     const src = project.tracks.find((t) => t.id === sourceTrackId) ?? selectedTrack;
+    const bars = songBars - tuneBars(src.notes, project.beatsPerBar);
+    if (bars <= 0) {
+      setSuggestion(null);
+      return;
+    }
     seed.current = seed.current ? (seed.current * 48271) % 2147483647 : Date.now() % 2147483647;
     const result = suggest({
       source: src.notes,
       style: s.style,
-      bars: s.bars,
+      bars,
       beatsPerBar: project.beatsPerBar,
       seed: seed.current,
       parts: { melody: s.melody, chords: s.chords, bass: s.bass },
@@ -320,7 +325,11 @@ export default function App() {
         onStop={stop}
         onRecord={record}
         onRewind={() => seek(0)}
-        onSet={(patch) => dispatch({ type: 'set', patch })}
+        onSet={(patch) => {
+          dispatch({ type: 'set', patch });
+          // Changing the song length re-fits a suggestion that's showing.
+          if (patch.lengthBars !== undefined && suggestion) runSuggest({}, suggestion.sourceTrackId, patch.lengthBars);
+        }}
         onExport={() => downloadMidi(project)}
         onNew={newSong}
       />
@@ -336,6 +345,8 @@ export default function App() {
 
       <SuggestPanel
         track={project.tracks.find((t) => t.id === suggestion?.sourceTrackId) ?? selectedTrack}
+        tuneBars={tuneBars((project.tracks.find((t) => t.id === suggestion?.sourceTrackId) ?? selectedTrack).notes, project.beatsPerBar)}
+        songBars={project.lengthBars}
         settings={settings}
         suggestion={suggestion?.result ?? null}
         onChange={changeSettings}

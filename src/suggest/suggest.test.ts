@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Note } from '../model/types';
-import { suggest } from './generate';
+import { suggest, tuneBars } from './generate';
 import { STYLES } from './styles';
 import { chordFromSymbol, chordName, detectKey, SCALES, voiceChord } from './theory';
 
@@ -112,5 +112,14 @@ describe('suggest', () => {
   it('harmonizes twinkle with C under the opening bar', () => {
     const s = suggest({ source: twinkle, style: 'classical', bars: 4, beatsPerBar: 4, seed: 1, parts: { melody: true, chords: true, bass: true }, harmonizeSource: true });
     expect(s.chart[0].name).toBe('C');
+  });
+});
+
+describe('tuneBars', () => {
+  it('counts whole bars, ignoring a slightly held last note', () => {
+    expect(tuneBars([], 4)).toBe(0);
+    expect(tuneBars(twinkle, 4)).toBe(2);
+    expect(tuneBars([n(60, 0, 4.2)], 4)).toBe(1);
+    expect(tuneBars([n(60, 12, 1)], 4)).toBe(4);
   });
 });

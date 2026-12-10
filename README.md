@@ -42,7 +42,7 @@ A USB or Bluetooth MIDI keyboard works too in browsers with Web MIDI (Chrome, Ed
 
 ## Complete my tune
 
-Pick a track with a melody, choose a style and press **✨ Suggest an ending**. MIDIMagic:
+Pick a track with a melody, choose a style and press **✨ Suggest an ending**. The suggestion fills the bars left between the end of your tune and the song length set in **Bars**. If your tune already fills the song, raise **Bars** to make room. MIDIMagic:
 
 1. **Detects the key** by matching your notes against the Krumhansl–Kessler key profiles.
 2. **Harmonizes your bars**, choosing for each bar the style chord that best fits the notes you played.
