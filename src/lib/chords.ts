@@ -50,8 +50,6 @@ export interface ChordInfo {
   description: string;
   root: number;
   bass: number;
-  /** Whether to spell black keys as flats when writing the notes. */
-  flats: boolean;
 }
 
 const INVERSIONS = ['root position', '1st inversion', '2nd inversion', '3rd inversion'];
@@ -97,6 +95,5 @@ export function detectChord(midis: number[]): ChordInfo | null {
     description: `${rootName} ${t.long}, ${inversion}`,
     root,
     bass,
-    flats,
   };
 }

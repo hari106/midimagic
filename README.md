@@ -36,7 +36,7 @@ Then open the printed URL and click **Click to start** (browsers need a click be
 4. Fix things in the piano roll: click to add a note, click a selected note again (or press Delete) to remove it, drag to move it, drag its right edge to resize.
 5. **Export .mid** downloads every track as a standard MIDI file. Your song is also saved in the browser automatically.
 
-Hold three or more notes and MIDIMagic names the chord (for example `Cmaj7/E`, "C major 7th, 1st inversion") and writes it on a grand staff.
+Hold three or more notes and MIDIMagic names the chord (for example `Cmaj7/E`, "C major 7th, 1st inversion").
 
 A USB or Bluetooth MIDI keyboard works too in browsers with Web MIDI (Chrome, Edge, Firefox).
 
