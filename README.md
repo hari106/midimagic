@@ -71,3 +71,21 @@ Covers key detection, chord spelling, voice leading, and checks every style over
 ## Stack
 
 React + TypeScript (Vite), [Tone.js](https://tonejs.github.io/) for synthesis, Salamander Grand Piano samples via the Tone.js CDN.
+
+## License
+
+MIDIMagic's code is released under the [MIT License](LICENSE). Copyright (c) 2026 Hari.
+
+## Credits and third-party licenses
+
+| What | Used for | License |
+| --- | --- | --- |
+| [Salamander Grand Piano](https://sfzinstruments.github.io/pianos/salamander) samples by Alexander Holm | Grand Piano sound | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Tone.js](https://github.com/Tonejs/Tone.js) | Synthesis, sampling and timing | MIT |
+| [@tonejs/midi](https://github.com/Tonejs/Midi) | .mid export | MIT |
+| [React](https://react.dev) | UI | MIT |
+| Krumhansl–Kessler key profiles (Krumhansl, *Cognitive Foundations of Musical Pitch*, 1990) | Key detection | Published research values |
+
+The piano samples are not included in this repository. The app loads them at runtime from the Tone.js sample host (`tonejs.github.io/audio/salamander/`). They are © Alexander Holm under CC BY 3.0, which allows use in this MIT-licensed project with the credit above. If you bundle the samples yourself, keep this credit and a link to the license.
+
+The other instruments are synthesized in code, so they have no extra licensing. Build-time tools (Vite, TypeScript, oxlint, Vitest and their dependencies) are not shipped in the app. One of them, Lightning CSS, is MPL-2.0, which doesn't affect the MIT license of this code.

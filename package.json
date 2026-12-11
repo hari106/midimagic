@@ -25,5 +25,8 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT",
+  "author": "Hari",
+  "description": "Visual MIDI keyboard, multi-track timeline and style-based tune completion in the browser"
 }
