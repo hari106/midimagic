@@ -433,6 +433,10 @@ export default function App() {
         />
       </section>
 
+      <footer className="credit">
+        Built by Hari · <a href="mailto:cosmic.waves2001@gmail.com">cosmic.waves2001@gmail.com</a>
+      </footer>
+
       {!audioReady && (
         <div className="overlay">
           <button className="start" onClick={enableAudio}>Click to start</button>
