@@ -3,7 +3,7 @@ import { engine } from '@core/audio/engine';
 import { snap, type Action } from '@core/project/project';
 import { uid, type Note, type Track } from '@core/project/types';
 import { useWindowEvent } from '@shared/hooks/useWindowEvent';
-import { EDGE, ROW } from './geometry';
+import { DEFAULT_NOTE_LENGTH, EDGE, ROW } from './geometry';
 
 interface Drag {
   mode: 'move' | 'resize';
@@ -37,7 +37,7 @@ interface Options {
  */
 export function useNoteDrag({ track, dispatch, zoom, grid, low, high, selected, setSelected }: Options) {
   const drag = useRef<Drag | null>(null);
-  const lastLength = useRef(1);
+  const lastLength = useRef(DEFAULT_NOTE_LENGTH);
 
   useWindowEvent('pointermove', (e) => {
     const d = drag.current;

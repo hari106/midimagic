@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { engine } from '@core/audio/engine';
 import { INSTRUMENTS } from '@core/audio/instruments';
 import type { Track } from '@core/project/types';
-import { midiToName } from '@shared/music/notes';
+import { COMPUTER_KEY_SPAN, MIDDLE_C, midiToName, SEMITONES_PER_OCTAVE } from '@shared/music/notes';
 import { ChordDisplay } from './ChordDisplay';
 import { Keyboard } from './Keyboard';
 import { MidiStatusIndicator } from './MidiStatusIndicator';
@@ -14,6 +14,12 @@ import './KeyboardPanel.css';
 
 const KEYBOARD_START = 48; // C3
 const KEYBOARD_END = 84; // C6
+/** Where the computer-keyboard shortcuts start. */
+const DEFAULT_SHORTCUT_BASE = MIDDLE_C;
+/** Master volume range and starting level, in dB. */
+const MASTER_MIN_DB = -40;
+const MASTER_MAX_DB = 0;
+const DEFAULT_MASTER_DB = -6;
 
 interface Props {
   /** The track live notes play into. */
@@ -26,8 +32,8 @@ interface Props {
 /** The on-screen piano with its controls, plus computer-keyboard and MIDI input. */
 export function KeyboardPanel({ track, live, loading }: Props) {
   const { active, sustain, noteOn, noteOff, setSustain } = live;
-  const { baseMidi, shiftOctave } = useOctave(60); // computer keys start at C4
-  const [volume, setVolume] = useState(-6);
+  const { baseMidi, shiftOctave } = useOctave(DEFAULT_SHORTCUT_BASE);
+  const [volume, setVolume] = useState(DEFAULT_MASTER_DB);
   const [showLabels, setShowLabels] = useState(true);
 
   useEffect(() => engine.setMasterVolume(volume), [volume]);
@@ -37,8 +43,8 @@ export function KeyboardPanel({ track, live, loading }: Props) {
 
   // Widen the on-screen range if the computer keys move past it.
   const start = Math.min(KEYBOARD_START, baseMidi);
-  const topShortcut = baseMidi + 17;
-  const end = Math.max(KEYBOARD_END, topShortcut + ((12 - (topShortcut % 12)) % 12));
+  const topShortcut = baseMidi + COMPUTER_KEY_SPAN;
+  const end = Math.max(KEYBOARD_END, topShortcut + ((SEMITONES_PER_OCTAVE - (topShortcut % SEMITONES_PER_OCTAVE)) % SEMITONES_PER_OCTAVE));
 
   return (
     <section className="keyboard-panel" aria-label="Keyboard">
@@ -61,7 +67,7 @@ export function KeyboardPanel({ track, live, loading }: Props) {
 
         <label>
           <span>Master</span>
-          <input type="range" min={-40} max={0} step={1} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
+          <input type="range" min={MASTER_MIN_DB} max={MASTER_MAX_DB} step={1} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
         </label>
 
         <label className="toggle">
