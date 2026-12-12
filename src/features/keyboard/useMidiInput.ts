@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLatest } from '@shared/hooks/useLatest';
+import { MidiStatus } from './midiStatus';
 
 interface Options {
   onNoteOn: (midi: number, velocity: number) => void;
@@ -7,13 +8,11 @@ interface Options {
   onSustain: (on: boolean) => void;
 }
 
-export type MidiStatus = 'unsupported' | 'pending' | 'denied' | 'ready';
-
 const supported = typeof navigator !== 'undefined' && 'requestMIDIAccess' in navigator;
 
 /** Listens to every connected hardware MIDI input via the Web MIDI API. */
 export function useMidiInput(options: Options) {
-  const [status, setStatus] = useState<MidiStatus>(supported ? 'pending' : 'unsupported');
+  const [status, setStatus] = useState<MidiStatus>(supported ? MidiStatus.Pending : MidiStatus.Unsupported);
   const [devices, setDevices] = useState<string[]>([]);
   const handlers = useLatest(options);
 
@@ -47,12 +46,12 @@ export function useMidiInput(options: Options) {
       .then((a) => {
         if (cancelled) return;
         access = a;
-        setStatus('ready');
+        setStatus(MidiStatus.Ready);
         bind();
         a.onstatechange = bind;
       })
       .catch(() => {
-        if (!cancelled) setStatus('denied');
+        if (!cancelled) setStatus(MidiStatus.Denied);
       });
 
     return () => {

@@ -5,7 +5,7 @@ import type { Track } from '@core/project/types';
 import { midiToName } from '@shared/music/notes';
 import { ChordDisplay } from './ChordDisplay';
 import { Keyboard } from './Keyboard';
-import { MidiStatus } from './MidiStatus';
+import { MidiStatusIndicator } from './MidiStatusIndicator';
 import { useComputerKeyboard } from './useComputerKeyboard';
 import type { LiveNotes } from './useLiveNotes';
 import { useMidiInput } from './useMidiInput';
@@ -81,7 +81,7 @@ export function KeyboardPanel({ track, live, loading }: Props) {
 
         {loading && <span className="muted">Loading sounds…</span>}
 
-        <MidiStatus status={midi.status} devices={midi.devices} />
+        <MidiStatusIndicator status={midi.status} devices={midi.devices} />
       </div>
 
       <div className="keyboard-row">
