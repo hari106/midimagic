@@ -66,8 +66,8 @@ Code is grouped by feature. Each feature folder holds its components, hooks, log
 
 ```
 src/
-  app/            App shell, page layout, audio start and engine sync
-  core/audio/     Tone.js engine, instruments, transport
+  app/            App shell, page layout and audio start
+  core/audio/     Tone.js engine, instruments, transport, and hooks that keep them in step with the song
   core/project/   Song model, reducer, persistence, MIDI export
   features/
     keyboard/     On-screen piano, chord display, computer-keyboard and MIDI input

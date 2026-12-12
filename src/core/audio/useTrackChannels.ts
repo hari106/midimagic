@@ -1,37 +1,36 @@
 import { useEffect, useState } from 'react';
-import { engine } from '../core/audio/engine';
-import { INSTRUMENTS } from '../core/audio/instruments';
-import { Transport } from '../core/audio/transport';
-import type { Action } from '../core/project/project';
-import type { Project } from '../core/project/types';
-import { useLatest } from '../shared/hooks/useLatest';
+import type { Action } from '../project/project';
+import type { Project, Track } from '../project/types';
+import { useLatest } from '../../shared/hooks/useLatest';
+import { engine } from './engine';
+import { INSTRUMENTS } from './instruments';
 
 interface Options {
   audioReady: boolean;
-  /** The saved song. */
+  /** Every track that should sound, including any preview tracks. */
+  tracks: Track[];
+  /** The saved song, used to check whether a fallback is still relevant. */
   project: Project;
-  /** The song as it plays, including any preview tracks. */
-  view: Project;
-  /** The track live notes go to. */
+  /** The track live notes play into. */
   liveTrackId: string;
   dispatch: (a: Action) => void;
 }
 
 /**
- * Keeps the audio engine and transport in step with the song: one channel per
- * track with its instrument and mix, plus tempo, length, metronome and the
- * scheduled notes. Reports samples loading and instruments that fell back.
+ * Keeps one engine channel per track, with its instrument and mix, and routes
+ * live notes to the selected track. Reports while samples are loading, and
+ * explains when an instrument couldn't load and fell back to another.
  */
-export function useAudioSync({ audioReady, project, view, liveTrackId, dispatch }: Options) {
+export function useTrackChannels({ audioReady, tracks, project, liveTrackId, dispatch }: Options) {
   const [loading, setLoading] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const projectRef = useLatest(project);
 
   useEffect(() => {
     if (!audioReady) return;
-    const ids = new Set(view.tracks.map((t) => t.id));
+    const ids = new Set(tracks.map((t) => t.id));
     for (const id of engine.trackIds()) if (!ids.has(id)) engine.removeTrack(id);
-    for (const t of view.tracks) {
+    for (const t of tracks) {
       engine.setTrackMix(t.id, t);
       if (engine.instrumentOf(t.id) === t.instrument) continue;
       setLoading((n) => n + 1);
@@ -47,18 +46,9 @@ export function useAudioSync({ audioReady, project, view, liveTrackId, dispatch 
         }
       });
     }
-  }, [audioReady, view.tracks, projectRef, dispatch]);
+  }, [audioReady, tracks, projectRef, dispatch]);
 
   useEffect(() => engine.setLiveTrack(liveTrackId), [liveTrackId]);
-  useEffect(() => Transport.setMetronome(project.metronome), [project.metronome]);
-  useEffect(() => Transport.setBpm(project.bpm), [project.bpm]);
-  useEffect(
-    () => Transport.setLength(view.lengthBars, view.beatsPerBar, view.loop),
-    [view.lengthBars, view.beatsPerBar, view.loop],
-  );
-  useEffect(() => {
-    if (audioReady) Transport.schedule(view.tracks);
-  }, [audioReady, view.tracks, project.bpm]);
 
   return { loading: loading > 0, notice, dismissNotice: () => setNotice(null) };
 }

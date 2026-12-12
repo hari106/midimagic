@@ -1,3 +1,5 @@
+import { useTrackChannels } from '../core/audio/useTrackChannels';
+import { useTransportSync } from '../core/audio/useTransportSync';
 import { emptyProject, songEndBeats } from '../core/project/project';
 import { downloadMidi } from '../core/project/midiExport';
 import { useProject } from '../core/project/useProject';
@@ -7,7 +9,6 @@ import { SuggestPanel, useSuggestion } from '../features/suggest';
 import { TrackList } from '../features/tracks';
 import { TransportBar, useRecorder, useTransport } from '../features/transport';
 import { useAudioStart } from './useAudioStart';
-import { useAudioSync } from './useAudioSync';
 import './App.css';
 
 export default function App() {
@@ -21,13 +22,14 @@ export default function App() {
   const recorder = useRecorder(project, dispatch);
   const live = useLiveNotes({ onNoteStart: recorder.noteStarted, onNoteEnd: recorder.noteEnded });
   const transport = useTransport({ audioReady: audio.ready, view, countIn: project.countIn, recorder });
-  const { loading, notice, dismissNotice } = useAudioSync({
+  const { loading, notice, dismissNotice } = useTrackChannels({
     audioReady: audio.ready,
+    tracks: view.tracks,
     project,
-    view,
     liveTrackId: selectedTrack.id,
     dispatch,
   });
+  useTransportSync(audio.ready, view);
 
   const previewSuggestion = () => {
     const from = suggestion.previewStart();
