@@ -1,0 +1,35 @@
+/* Small UI primitives shared by every feature. Feature-specific styles live next to their components. */
+
+.muted { color: var(--muted); font-size: 13px; }
+.small { font-size: 12px; }
+
+.swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--track-color); flex: none; }
+
+.icon-btn { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.icon-btn:hover:not(:disabled) { color: #ff6b8a; background: var(--panel-2); }
+.icon-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Pill buttons and their variants */
+.pill {
+  height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  background: var(--panel-2); border: 1px solid #34344a;
+}
+.pill.on { background: var(--accent); border-color: var(--accent); }
+.pill.small { height: 30px; padding: 0 12px; font-size: 13px; }
+.pill.ghost { background: transparent; }
+.pill:disabled { opacity: 0.4; cursor: default; }
+.pill.primary { background: linear-gradient(135deg, var(--accent), #ff5ca8); border: 0; font-weight: 600; }
+.pill.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.pill.accept { background: var(--ok); border-color: var(--ok); color: #0d2a1d; font-weight: 600; }
+
+/* A pill that works as an on/off switch, with a sliding knob */
+.pill.switch { display: inline-flex; align-items: center; gap: 8px; }
+.pill.switch .knob {
+  width: 26px; height: 14px; border-radius: 999px; background: #3a3a52; position: relative; transition: background 120ms;
+}
+.pill.switch .knob::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #cfcfe0;
+  transition: transform 120ms;
+}
+.pill.switch.on .knob { background: rgba(255, 255, 255, 0.35); }
+.pill.switch.on .knob::after { transform: translateX(12px); background: #fff; }
