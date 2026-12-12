@@ -60,6 +60,26 @@ The suggestion previews as dashed tracks. **▶ Hear it** plays from the bar bef
 | Blues | I7–IV7–V7 | blues scale | shuffle |
 | Lo-fi | IVmaj7–iii7–ii7–Imaj7, ninth chords | pentatonic | light swing |
 
+## Project structure
+
+Code is grouped by feature. Each feature folder holds its components, hooks, logic and CSS together, and exposes what the rest of the app uses through its `index.ts`.
+
+```
+src/
+  app/            App shell, page layout and audio start
+  core/audio/     Tone.js engine, instruments, transport, and hooks that keep them in step with the song
+  core/project/   Song model, reducer, persistence, MIDI export
+  features/
+    keyboard/     On-screen piano, chord display, computer-keyboard and MIDI input
+    transport/    Transport bar, playhead, play/record hooks
+    tracks/       Multi-track timeline
+    piano-roll/   Note editor, with selection and drag hooks
+    suggest/      "Complete my tune" generator, panel and hook
+  shared/         Reusable hooks, note helpers, global styles and UI primitives
+```
+
+Imports across folders use path aliases: `@app/*`, `@core/*`, `@features/*` and `@shared/*` (set in `tsconfig.app.json` and `vite.config.ts`). Files in the same folder import each other with `./`. Other features are imported through their `index.ts`, e.g. `import { Playhead } from '@features/transport'`.
+
 ## Tests
 
 ```bash
