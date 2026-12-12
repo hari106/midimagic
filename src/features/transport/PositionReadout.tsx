@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useTransportFrame } from '../../core/audio/useTransportFrame';
+import { useTransportFrame } from '@core/audio/useTransportFrame';
 
 /** Bar.beat.sixteenth readout that follows playback without re-rendering React. */
 export function PositionReadout({ beatsPerBar, restBeat }: { beatsPerBar: number; restBeat: number }) {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Project } from '../project/types';
+import type { Project } from '@core/project/types';
 import { Transport } from './transport';
 
 /**

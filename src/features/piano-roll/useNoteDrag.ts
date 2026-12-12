@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { engine } from '../../core/audio/engine';
-import { snap, type Action } from '../../core/project/project';
-import { uid, type Note, type Track } from '../../core/project/types';
-import { useWindowEvent } from '../../shared/hooks/useWindowEvent';
+import { engine } from '@core/audio/engine';
+import { snap, type Action } from '@core/project/project';
+import { uid, type Note, type Track } from '@core/project/types';
+import { useWindowEvent } from '@shared/hooks/useWindowEvent';
 import { EDGE, ROW } from './geometry';
 
 interface Drag {

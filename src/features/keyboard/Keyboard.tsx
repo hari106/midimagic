@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { isBlackKey, midiToName, shortcutFor } from '../../shared/music/notes';
+import { isBlackKey, midiToName, shortcutFor } from '@shared/music/notes';
 import './Keyboard.css';
 
 interface Props {

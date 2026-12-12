@@ -1,8 +1,8 @@
 import { useCallback, useRef } from 'react';
-import { Transport } from '../../core/audio/transport';
-import { quantizeNotes, type Action } from '../../core/project/project';
-import { uid, type Note, type Project } from '../../core/project/types';
-import { useLatest } from '../../shared/hooks/useLatest';
+import { Transport } from '@core/audio/transport';
+import { quantizeNotes, type Action } from '@core/project/project';
+import { uid, type Note, type Project } from '@core/project/types';
+import { useLatest } from '@shared/hooks/useLatest';
 
 /**
  * Turns live notes into recorded notes on the selected track while recording.

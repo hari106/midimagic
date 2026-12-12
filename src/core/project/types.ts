@@ -1,4 +1,4 @@
-import type { InstrumentId } from '../audio/instruments';
+import type { InstrumentId } from '@core/audio/instruments';
 
 /** All times are in beats (quarter notes) from the start of the song. */
 export interface Note {

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { INSTRUMENTS, type InstrumentId } from '../../core/audio/instruments';
-import type { Action } from '../../core/project/project';
-import type { Track } from '../../core/project/types';
+import { INSTRUMENTS, type InstrumentId } from '@core/audio/instruments';
+import type { Action } from '@core/project/project';
+import type { Track } from '@core/project/types';
 
 interface Props {
   track: Track;

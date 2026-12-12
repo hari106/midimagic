@@ -1,4 +1,4 @@
-import type { InstrumentId } from '../audio/instruments';
+import type { InstrumentId } from '@core/audio/instruments';
 import { TRACK_COLORS, uid, type Grid, type Note, type Project, type Track } from './types';
 
 export type Action =

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Track } from '../../core/project/types';
-import { useLatest } from '../../shared/hooks/useLatest';
+import type { Track } from '@core/project/types';
+import { useLatest } from '@shared/hooks/useLatest';
 import { ROW } from './geometry';
 
 /**

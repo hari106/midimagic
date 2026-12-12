@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { Action } from '../project/project';
-import type { Project, Track } from '../project/types';
-import { useLatest } from '../../shared/hooks/useLatest';
+import type { Action } from '@core/project/project';
+import type { Project, Track } from '@core/project/types';
+import { useLatest } from '@shared/hooks/useLatest';
 import { engine } from './engine';
 import { INSTRUMENTS } from './instruments';
 

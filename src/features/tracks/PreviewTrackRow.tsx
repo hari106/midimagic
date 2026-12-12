@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { INSTRUMENTS } from '../../core/audio/instruments';
-import type { Track } from '../../core/project/types';
+import { INSTRUMENTS } from '@core/audio/instruments';
+import type { Track } from '@core/project/types';
 
 /** A read-only row for a suggested part that hasn't been kept yet. */
 export function PreviewTrackRow({ track: t, children }: { track: Track; children: ReactNode }) {

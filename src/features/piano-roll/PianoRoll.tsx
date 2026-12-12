@@ -1,8 +1,8 @@
-import { engine } from '../../core/audio/engine';
-import type { Action } from '../../core/project/project';
-import type { Note, Project, Track } from '../../core/project/types';
-import { isBlackKey, midiToName } from '../../shared/music/notes';
-import { Playhead } from '../transport';
+import { engine } from '@core/audio/engine';
+import type { Action } from '@core/project/project';
+import type { Note, Project, Track } from '@core/project/types';
+import { isBlackKey, midiToName } from '@shared/music/notes';
+import { Playhead } from '@features/transport';
 import { ROW } from './geometry';
 import { useNoteDrag } from './useNoteDrag';
 import { useNoteSelection } from './useNoteSelection';

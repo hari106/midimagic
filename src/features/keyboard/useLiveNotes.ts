@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { engine } from '../../core/audio/engine';
-import { useLatest } from '../../shared/hooks/useLatest';
+import { engine } from '@core/audio/engine';
+import { useLatest } from '@shared/hooks/useLatest';
 
 interface Options {
   /** Called after a live note starts sounding, e.g. to record it. */

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLatest } from '../../shared/hooks/useLatest';
+import { useLatest } from '@shared/hooks/useLatest';
 import { Transport } from './transport';
 
 /** Calls `fn` every animation frame with the transport position in beats. */

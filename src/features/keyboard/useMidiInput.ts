@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLatest } from '../../shared/hooks/useLatest';
+import { useLatest } from '@shared/hooks/useLatest';
 
 interface Options {
   onNoteOn: (midi: number, velocity: number) => void;

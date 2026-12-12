@@ -1,7 +1,7 @@
 import { useRef } from 'react';
-import { isFromElement } from '../../shared/dom';
-import { useWindowEvent } from '../../shared/hooks/useWindowEvent';
-import { COMPUTER_KEY_MAP } from '../../shared/music/notes';
+import { isFromElement } from '@shared/dom';
+import { useWindowEvent } from '@shared/hooks/useWindowEvent';
+import { COMPUTER_KEY_MAP } from '@shared/music/notes';
 
 interface Options {
   baseMidi: number;

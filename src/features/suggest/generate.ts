@@ -1,4 +1,4 @@
-import { uid, type Note } from '../../core/project/types';
+import { uid, type Note } from '@core/project/types';
 import { styleById, type Rhythm, type Style, type StyleId } from './styles';
 import {
   chordFromSymbol,

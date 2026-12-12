@@ -1,4 +1,4 @@
-import type { Track } from '../../core/project/types';
+import type { Track } from '@core/project/types';
 
 /** A tiny overview of a track's notes, scaled to fit its lane. */
 export function MiniNotes({ track, totalBeats }: { track: Track; totalBeats: number }) {

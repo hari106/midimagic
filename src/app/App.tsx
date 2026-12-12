@@ -1,13 +1,13 @@
-import { useTrackChannels } from '../core/audio/useTrackChannels';
-import { useTransportSync } from '../core/audio/useTransportSync';
-import { emptyProject, songEndBeats } from '../core/project/project';
-import { downloadMidi } from '../core/project/midiExport';
-import { useProject } from '../core/project/useProject';
-import { KeyboardPanel, useLiveNotes } from '../features/keyboard';
-import { PianoRoll } from '../features/piano-roll';
-import { SuggestPanel, useSuggestion } from '../features/suggest';
-import { TrackList } from '../features/tracks';
-import { TransportBar, useRecorder, useTransport } from '../features/transport';
+import { useTrackChannels } from '@core/audio/useTrackChannels';
+import { useTransportSync } from '@core/audio/useTransportSync';
+import { emptyProject, songEndBeats } from '@core/project/project';
+import { downloadMidi } from '@core/project/midiExport';
+import { useProject } from '@core/project/useProject';
+import { KeyboardPanel, useLiveNotes } from '@features/keyboard';
+import { PianoRoll } from '@features/piano-roll';
+import { SuggestPanel, useSuggestion } from '@features/suggest';
+import { TrackList } from '@features/tracks';
+import { TransportBar, useRecorder, useTransport } from '@features/transport';
 import { useAudioStart } from './useAudioStart';
 import './App.css';
 

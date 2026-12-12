@@ -78,6 +78,8 @@ src/
   shared/         Reusable hooks, note helpers, global styles and UI primitives
 ```
 
+Imports across folders use path aliases: `@app/*`, `@core/*`, `@features/*` and `@shared/*` (set in `tsconfig.app.json` and `vite.config.ts`). Files in the same folder import each other with `./`. Other features are imported through their `index.ts`, e.g. `import { Playhead } from '@features/transport'`.
+
 ## Tests
 
 ```bash

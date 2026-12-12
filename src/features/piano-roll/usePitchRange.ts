@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Note } from '../../core/project/types';
+import type { Note } from '@core/project/types';
 
 /** Shows at least C3–B5, widened to fit every note, in whole octaves. Returns [low, high] MIDI. */
 export function usePitchRange(notes: Note[], ghostNotes: Note[]) {

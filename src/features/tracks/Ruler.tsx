@@ -1,4 +1,4 @@
-import { Playhead } from '../transport';
+import { Playhead } from '@features/transport';
 import { percentLeft } from './timeline';
 
 interface Props {

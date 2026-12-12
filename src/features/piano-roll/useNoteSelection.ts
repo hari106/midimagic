@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { Action } from '../../core/project/project';
-import type { Track } from '../../core/project/types';
-import { isFromElement } from '../../shared/dom';
-import { useWindowEvent } from '../../shared/hooks/useWindowEvent';
+import type { Action } from '@core/project/project';
+import type { Track } from '@core/project/types';
+import { isFromElement } from '@shared/dom';
+import { useWindowEvent } from '@shared/hooks/useWindowEvent';
 
 /**
  * Which notes are selected in the piano roll. Cleared on track switch.

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import type { Track } from '../../core/project/types';
-import { Playhead } from '../transport';
+import type { Track } from '@core/project/types';
+import { Playhead } from '@features/transport';
 import { MiniNotes } from './MiniNotes';
 import { percentLeft } from './timeline';
 

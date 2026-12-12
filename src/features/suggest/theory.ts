@@ -1,5 +1,5 @@
-import { NOTE_NAMES } from '../../shared/music/notes';
-import type { Note } from '../../core/project/types';
+import { NOTE_NAMES } from '@shared/music/notes';
+import type { Note } from '@core/project/types';
 
 export type Mode = 'major' | 'minor';
 

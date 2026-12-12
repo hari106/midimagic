@@ -1,4 +1,4 @@
-import type { InstrumentId } from '../../core/audio/instruments';
+import type { InstrumentId } from '@core/audio/instruments';
 import type { Mode, ScaleName } from './theory';
 
 /** [offset in beats from the bar start, duration in beats] */

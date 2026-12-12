@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
-import { Transport } from '../../core/audio/transport';
-import type { Project } from '../../core/project/types';
-import { isFromElement } from '../../shared/dom';
-import { useLatest } from '../../shared/hooks/useLatest';
-import { useWindowEvent } from '../../shared/hooks/useWindowEvent';
+import { Transport } from '@core/audio/transport';
+import type { Project } from '@core/project/types';
+import { isFromElement } from '@shared/dom';
+import { useLatest } from '@shared/hooks/useLatest';
+import { useWindowEvent } from '@shared/hooks/useWindowEvent';
 import type { Recorder } from './useRecorder';
 
 interface Options {

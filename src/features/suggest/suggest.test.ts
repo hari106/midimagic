@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Note } from '../../core/project/types';
+import type { Note } from '@core/project/types';
 import { suggest, tuneBars } from './generate';
 import { STYLES } from './styles';
 import { chordFromSymbol, chordName, detectKey, SCALES, voiceChord } from './theory';

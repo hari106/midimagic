@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import type { Action } from '../../core/project/project';
-import type { Project, Track } from '../../core/project/types';
+import type { Action } from '@core/project/project';
+import type { Project, Track } from '@core/project/types';
 import { suggest, tuneBars, type Suggestion } from './generate';
 import { styleById, type StyleId } from './styles';
 

@@ -1,5 +1,5 @@
 import { detectChord } from './chords';
-import { midiToName } from '../../shared/music/notes';
+import { midiToName } from '@shared/music/notes';
 import './ChordDisplay.css';
 
 interface Props {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { engine } from '../../core/audio/engine';
-import { INSTRUMENTS } from '../../core/audio/instruments';
-import type { Track } from '../../core/project/types';
-import { midiToName } from '../../shared/music/notes';
+import { engine } from '@core/audio/engine';
+import { INSTRUMENTS } from '@core/audio/instruments';
+import type { Track } from '@core/project/types';
+import { midiToName } from '@shared/music/notes';
 import { ChordDisplay } from './ChordDisplay';
 import { Keyboard } from './Keyboard';
 import { MidiStatus } from './MidiStatus';

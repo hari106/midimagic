@@ -1,5 +1,5 @@
 import { Midi } from '@tonejs/midi';
-import type { InstrumentId } from '../audio/instruments';
+import type { InstrumentId } from '@core/audio/instruments';
 import type { Project } from './types';
 
 /** General MIDI program numbers closest to each built-in sound. */

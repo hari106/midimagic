@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useTransportFrame } from '../../core/audio/useTransportFrame';
+import { useTransportFrame } from '@core/audio/useTransportFrame';
 import './Playhead.css';
 
 interface Props {

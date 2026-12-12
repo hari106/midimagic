@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { engine } from '../core/audio/engine';
+import { engine } from '@core/audio/engine';
 
 /** Browsers only allow sound after a user gesture: `start` must run from a click. */
 export function useAudioStart() {

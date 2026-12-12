@@ -1,5 +1,5 @@
 import * as Tone from 'tone';
-import type { Track } from '../project/types';
+import type { Track } from '@core/project/types';
 import { engine } from './engine';
 
 const transport = Tone.getTransport();

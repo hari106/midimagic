@@ -1,7 +1,7 @@
 import type { Suggestion } from './generate';
 import { STYLES } from './styles';
 import { keyName } from './theory';
-import type { Track } from '../../core/project/types';
+import type { Track } from '@core/project/types';
 import type { SuggestSettings } from './useSuggestion';
 import './SuggestPanel.css';
 

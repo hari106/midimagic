@@ -1,5 +1,5 @@
-import type { Action } from '../../core/project/project';
-import type { Project } from '../../core/project/types';
+import type { Action } from '@core/project/project';
+import type { Project } from '@core/project/types';
 import { Lane } from './Lane';
 import { PreviewTrackRow } from './PreviewTrackRow';
 import { Ruler } from './Ruler';

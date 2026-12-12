@@ -1,4 +1,4 @@
-import type { Grid, Project } from '../../core/project/types';
+import type { Grid, Project } from '@core/project/types';
 import { PositionReadout } from './PositionReadout';
 import './TransportBar.css';
 
